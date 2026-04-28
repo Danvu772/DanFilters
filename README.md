@@ -6,17 +6,6 @@ Includes a **Direct Form II IIR filter**, a **FIR filter**, and a **DC-removal b
 
 ---
 
-## Why this library?
-
-Most Arduino filter libraries either allocate heap memory (`new`/`malloc`) or store coefficient arrays in a way that the compiler cannot optimize. This library:
-
-- **Zero heap allocation** - all state is statically allocated inside the template class.
-- **Fast index wrapping** - the circular buffer size is a compile-time power of two, so `idx & mask` replaces `idx % N`. On AVR chips without hardware division this is a 10-30× speedup in the hot loop.
-- **Single-sample, inline `process()`** - designed for tight ISR or timer loops at audio/sensor sample rates.
-- **Python design tools** - generate coefficients for any cutoff/order/family and paste the output directly into your sketch.
-
----
-
 ## Repository layout
 
 ```
